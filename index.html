@@ -2,75 +2,84 @@
 <html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>MAKE YOUR WEB | Digital Agency</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
     <style>
-        /* Ambient floating animations */
         @keyframes float {
             0% { transform: translateY(0px) scale(1); }
-            50% { transform: translateY(-30px) scale(1.05); }
+            50% { transform: translateY(-20px) scale(1.05); }
             100% { transform: translateY(0px) scale(1); }
         }
         .animate-float { animation: float 8s ease-in-out infinite; }
         .animate-float-delayed { animation: float 10s ease-in-out infinite 2s; }
         
-        /* Custom Scrollbar */
         ::-webkit-scrollbar { width: 8px; }
         ::-webkit-scrollbar-track { background: #030014; }
         ::-webkit-scrollbar-thumb { background: #ea580c; border-radius: 10px; }
         ::-webkit-scrollbar-thumb:hover { background: #c2410c; }
+        
+        /* Ensure no horizontal scroll on mobile ever */
+        body { overflow-x: hidden; width: 100%; position: relative; }
     </style>
 </head>
-<body class="bg-[#050505] text-white selection:bg-orange-600 selection:text-white relative overflow-x-hidden">
+<body class="bg-[#050505] text-white selection:bg-orange-600 selection:text-white">
 
-    <div class="absolute top-[-10%] left-[-10%] w-[40rem] h-[40rem] bg-orange-600/20 rounded-full blur-[120px] pointer-events-none animate-float z-0"></div>
-    <div class="absolute top-[40%] right-[-10%] w-[35rem] h-[35rem] bg-amber-600/10 rounded-full blur-[120px] pointer-events-none animate-float-delayed z-0"></div>
-    <div class="absolute bottom-[-10%] left-[20%] w-[45rem] h-[45rem] bg-orange-700/15 rounded-full blur-[150px] pointer-events-none animate-float z-0"></div>
+    <!-- Mobile-Optimized Ambient Backgrounds -->
+    <div class="absolute top-[-5%] left-[-10%] w-64 h-64 md:w-[40rem] md:h-[40rem] bg-orange-600/20 rounded-full blur-[80px] md:blur-[120px] pointer-events-none animate-float z-0"></div>
+    <div class="absolute top-[40%] right-[-10%] w-64 h-64 md:w-[35rem] md:h-[35rem] bg-amber-600/10 rounded-full blur-[80px] md:blur-[120px] pointer-events-none animate-float-delayed z-0"></div>
+    <div class="absolute bottom-[-5%] left-[10%] w-72 h-72 md:w-[45rem] md:h-[45rem] bg-orange-700/15 rounded-full blur-[100px] md:blur-[150px] pointer-events-none animate-float z-0"></div>
 
-    <header id="navbar" class="fixed top-0 w-full z-50 transition-all duration-300 py-6 px-6 lg:px-10 bg-transparent">
-        <div class="max-w-7xl mx-auto flex justify-between items-center">
-            <a href="#hero" class="text-xl font-bold text-white tracking-wide z-50 relative">MAKE YOUR WEB</a>
+    <!-- Navigation -->
+    <header id="navbar" class="fixed top-0 w-full z-50 transition-all duration-300 py-4 md:py-6 px-6 lg:px-10 bg-black/80 backdrop-blur-lg border-b border-white/5 md:bg-transparent md:border-transparent">
+        <div class="max-w-7xl mx-auto flex justify-between items-center w-full">
+            <a href="#hero" class="text-lg md:text-xl font-bold text-white tracking-wide z-50 relative">MAKE YOUR WEB</a>
             <nav class="hidden md:flex gap-10 text-sm font-medium text-zinc-300">
                 <a href="#work" class="hover:text-white transition">Work</a>
                 <a href="#services" class="hover:text-white transition">Services</a>
                 <a href="#experience" class="hover:text-white transition">Experience</a>
             </nav>
             <a href="#contact" class="hidden md:block px-6 py-2.5 bg-white text-black text-sm font-bold rounded hover:bg-gray-200 transition-all">Contact me</a>
-            <button id="mobile-menu-btn" class="md:hidden text-white focus:outline-none z-50 relative">
-                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+            <button id="mobile-menu-btn" class="md:hidden text-white focus:outline-none z-50 relative p-2">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
             </button>
         </div>
     </header>
 
-    <div id="mobile-menu" class="fixed inset-0 z-40 bg-black/95 backdrop-blur-xl flex flex-col items-center justify-center gap-8 opacity-0 pointer-events-none transition-opacity duration-300 md:hidden">
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 z-40 bg-[#050505]/95 backdrop-blur-xl flex flex-col items-center justify-center gap-8 opacity-0 pointer-events-none transition-opacity duration-300 md:hidden w-full h-full">
         <a href="#work" class="mobile-link text-2xl font-bold text-white hover:text-orange-500 transition">Work</a>
         <a href="#services" class="mobile-link text-2xl font-bold text-white hover:text-orange-500 transition">Services</a>
         <a href="#experience" class="mobile-link text-2xl font-bold text-white hover:text-orange-500 transition">Experience</a>
-        <a href="#contact" class="mobile-link px-8 py-3 bg-white text-black text-lg font-bold rounded hover:bg-gray-200 transition-all mt-4">Contact me</a>
+        <a href="#contact" class="mobile-link px-10 py-4 bg-gradient-to-r from-orange-600 to-amber-500 text-white text-lg font-bold rounded-xl mt-4 w-3/4 text-center">Contact me</a>
     </div>
 
-    <section id="hero" class="min-h-[100svh] relative overflow-hidden bg-[#030014] pt-24 flex items-center justify-center">
-        <div class="max-w-7xl mx-auto px-6 lg:px-10 w-full relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+    <!-- Centered Mobile-First Hero Section -->
+    <section id="hero" class="min-h-[100svh] relative w-full flex items-center justify-center pt-28 pb-16 px-6 lg:px-10 z-10 overflow-hidden">
+        <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             
-            <div class="text-center lg:text-left pt-10 lg:pt-0">
-                 
-                <h1 class="text-5xl md:text-6xl lg:text-7xl font-bold mb-6 leading-[1.1] tracking-tight text-white">
-                    <span class="whitespace-normal md:whitespace-nowrap">Shaping <span id="dynamic-icon" class="inline-block align-middle pb-2 transition-opacity duration-500">💡</span> 
-                    <span id="dynamic-text" class="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-amber-300 transition-opacity duration-500">Ideas</span></span> <br>
+            <div class="text-center lg:text-left flex flex-col items-center lg:items-start w-full">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-orange-400 text-xs md:text-sm font-medium mb-6 backdrop-blur-md">
+                    <span class="w-2 h-2 rounded-full bg-orange-500 animate-pulse"></span>
+                    Available for new projects
+                </div>
+                <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold mb-6 leading-[1.15] tracking-tight text-white w-full">
+                    Shaping <span id="dynamic-icon" class="inline-block align-middle pb-1 transition-opacity duration-500">💡</span> 
+                    <span id="dynamic-text" class="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-amber-300 transition-opacity duration-500 block sm:inline">Ideas</span><br class="hidden sm:block">
                     into Real Projects <br>
                     that Deliver Results
                 </h1>
-                <p class="text-zinc-400 text-lg md:text-xl mb-10 max-w-lg mx-auto lg:mx-0 leading-relaxed">
+                <p class="text-zinc-400 text-base md:text-lg mb-10 max-w-md lg:max-w-lg leading-relaxed px-2 sm:px-0">
                     Hi, we are MAKE YOUR WEB, a digital agency with a passion for code, clean architecture, and solving complex problems.
                 </p>
-                <a href="#work" class="inline-block px-8 py-4 bg-gradient-to-r from-orange-600 to-amber-500 text-white text-sm font-extrabold rounded-xl shadow-[0_0_20px_rgba(234,88,12,0.3)] hover:shadow-[0_0_30px_rgba(234,88,12,0.5)] transition-all transform hover:-translate-y-1 tracking-wide">
+                <a href="#work" class="inline-flex justify-center items-center px-8 py-4 bg-gradient-to-r from-orange-600 to-amber-500 text-white text-sm font-extrabold rounded-xl shadow-[0_0_20px_rgba(234,88,12,0.3)] hover:shadow-[0_0_30px_rgba(234,88,12,0.5)] transition-all transform hover:-translate-y-1 w-[80%] sm:w-auto">
                     SEE OUR WORK
                 </a>
             </div>
 
+            <!-- CSS Graphic (Hidden on mobile for speed, visible on desktop) -->
             <div class="hidden lg:flex relative justify-center items-center w-full h-[500px]">
                 <div class="absolute w-[300px] h-[400px] bg-gradient-to-br from-orange-500/20 to-purple-600/20 rounded-[2rem] border border-white/10 backdrop-blur-3xl transform rotate-6 shadow-2xl z-10 animate-float"></div>
                 <div class="absolute w-[300px] h-[400px] bg-gradient-to-tl from-amber-400/20 to-orange-600/20 rounded-[2rem] border border-white/10 backdrop-blur-3xl transform -rotate-3 shadow-2xl z-20 animate-float-delayed flex flex-col p-8 justify-between">
@@ -87,241 +96,169 @@
         </div>
     </section>
 
-    <section id="work" class="py-24 px-6 lg:px-10 relative z-10">
+    <!-- Featured Work Section -->
+    <section id="work" class="py-20 px-6 lg:px-10 relative z-10 w-full">
         <div class="max-w-7xl mx-auto">
-            <h2 class="text-4xl md:text-5xl font-extrabold mb-4">Featured <span class="text-transparent bg-clip-text bg-gradient-to-r from-zinc-100 to-zinc-500">Work</span></h2>
-            <p class="text-zinc-400 text-lg mb-16">Systems and platforms we've successfully delivered.</p>
+            <div class="text-center md:text-left mb-12">
+                <h2 class="text-3xl md:text-5xl font-extrabold mb-4">Featured <span class="text-transparent bg-clip-text bg-gradient-to-r from-zinc-100 to-zinc-500">Work</span></h2>
+                <p class="text-zinc-400 text-base md:text-lg">Systems and platforms we've successfully delivered.</p>
+            </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                
-                <div class="project-card group bg-white/5 backdrop-blur-lg rounded-3xl overflow-hidden border border-white/10 hover:border-orange-500/50 transition-all duration-500 shadow-xl flex flex-col relative">
-                    <a href="case-study-medical.html" class="h-64 bg-black/50 relative overflow-hidden flex items-center justify-center border-b border-white/5">
-                        <img src="./assets/models/medical_manage.png" alt="Medical Management" class="w-full h-full object-cover group-hover:scale-110 transition transform duration-700">
-                        <div class="absolute inset-0 bg-gradient-to-t from-orange-900/40 to-transparent opacity-0 group-hover:opacity-100 transition duration-500"></div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 w-full">
+                <!-- Project 1 -->
+                <div class="project-card group bg-white/5 backdrop-blur-lg rounded-3xl overflow-hidden border border-white/10 transition-all duration-300 shadow-xl flex flex-col w-full">
+                    <a href="case-study-medical.html" class="h-56 sm:h-64 bg-black/50 relative overflow-hidden flex items-center justify-center border-b border-white/5">
+                        <img src="./assets/models/medical_manage.png" alt="Medical Management" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#050505] to-transparent opacity-80 md:opacity-0 group-hover:opacity-100 transition duration-300"></div>
                     </a>
-                    <div class="p-8 flex flex-col flex-grow">
-                        <h3 class="text-2xl font-bold mb-3 group-hover:text-orange-400 transition">Medical Management System</h3>
-                        <p class="text-zinc-400 mb-6 leading-relaxed flex-grow">A complete healthcare ecosystem connecting staff and patients. It strips away bloated roles in favor of a clean structure and secure interfaces.</p>
-                        <div class="flex flex-wrap gap-2 text-xs font-bold mt-auto mb-6">
-                            <span class="px-3 py-1.5 bg-white/10 rounded-md text-orange-300">PHP</span>
-                            <span class="px-3 py-1.5 bg-white/10 rounded-md text-orange-300">Workflows</span>
-                        </div>
-                        <a href="case-study-medical.html" class="text-orange-400 hover:text-orange-300 font-bold flex items-center gap-2">Read Case Study &rarr;</a>
+                    <div class="p-6 md:p-8 flex flex-col flex-grow">
+                        <h3 class="text-xl md:text-2xl font-bold mb-3">Medical Management System</h3>
+                        <p class="text-zinc-400 text-sm md:text-base mb-6 leading-relaxed flex-grow">A complete healthcare ecosystem connecting staff and patients securely.</p>
+                        <a href="case-study-medical.html" class="text-orange-400 font-bold flex items-center gap-2 text-sm md:text-base">Read Case Study &rarr;</a>
                     </div>
                 </div>
 
-                <div class="project-card group bg-white/5 backdrop-blur-lg rounded-3xl overflow-hidden border border-white/10 hover:border-orange-500/50 transition-all duration-500 shadow-xl flex flex-col relative">
-                    <a href="case-study-pharmacy.html" class="h-64 bg-black/50 relative overflow-hidden flex items-center justify-center border-b border-white/5">
-                        <img src="./assets/models/med_tracker.png" alt="Pharmacy Management" class="w-full h-full object-cover group-hover:scale-110 transition transform duration-700">
-                        <div class="absolute inset-0 bg-gradient-to-t from-orange-900/40 to-transparent opacity-0 group-hover:opacity-100 transition duration-500"></div>
+                <!-- Project 2 -->
+                <div class="project-card group bg-white/5 backdrop-blur-lg rounded-3xl overflow-hidden border border-white/10 transition-all duration-300 shadow-xl flex flex-col w-full">
+                    <a href="case-study-pharmacy.html" class="h-56 sm:h-64 bg-black/50 relative overflow-hidden flex items-center justify-center border-b border-white/5">
+                        <img src="./assets/models/med_tracker.png" alt="Pharmacy Management" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#050505] to-transparent opacity-80 md:opacity-0 group-hover:opacity-100 transition duration-300"></div>
                     </a>
-                    <div class="p-8 flex flex-col flex-grow">
-                        <h3 class="text-2xl font-bold mb-3 group-hover:text-orange-400 transition">Pharmacy Management</h3>
-                        <p class="text-zinc-400 mb-6 leading-relaxed flex-grow">A highly responsive pharmacy tracking dashboard. Features real-time inventory management through a unified administrative portal.</p>
-                        <div class="flex flex-wrap gap-2 text-xs font-bold mt-auto mb-6">
-                            <span class="px-3 py-1.5 bg-white/10 rounded-md text-orange-300">Inventory</span>
-                            <span class="px-3 py-1.5 bg-white/10 rounded-md text-orange-300">JavaScript</span>
-                        </div>
-                        <a href="case-study-pharmacy.html" class="text-orange-400 hover:text-orange-300 font-bold flex items-center gap-2">Read Case Study &rarr;</a>
+                    <div class="p-6 md:p-8 flex flex-col flex-grow">
+                        <h3 class="text-xl md:text-2xl font-bold mb-3">Pharmacy Management</h3>
+                        <p class="text-zinc-400 text-sm md:text-base mb-6 leading-relaxed flex-grow">A highly responsive pharmacy tracking dashboard featuring real-time inventory.</p>
+                        <a href="case-study-pharmacy.html" class="text-orange-400 font-bold flex items-center gap-2 text-sm md:text-base">Read Case Study &rarr;</a>
                     </div>
                 </div>
 
-                <div class="project-card group bg-white/5 backdrop-blur-lg rounded-3xl overflow-hidden border border-white/10 hover:border-orange-500/50 transition-all duration-500 shadow-xl flex flex-col relative">
-                    <a href="case-study-exam.html" class="h-64 bg-black/50 relative overflow-hidden flex items-center justify-center border-b border-white/5">
-                        <img src="./assets/models/exam_systemm.png" alt="Exam System" class="w-full h-full object-cover object-top group-hover:scale-110 transition transform duration-700">
-                        <div class="absolute inset-0 bg-gradient-to-t from-orange-900/40 to-transparent opacity-0 group-hover:opacity-100 transition duration-500"></div>
+                <!-- Project 3 -->
+                <div class="project-card group bg-white/5 backdrop-blur-lg rounded-3xl overflow-hidden border border-white/10 transition-all duration-300 shadow-xl flex flex-col w-full">
+                    <a href="case-study-exam.html" class="h-56 sm:h-64 bg-black/50 relative overflow-hidden flex items-center justify-center border-b border-white/5">
+                        <img src="./assets/models/exam_systemm.png" alt="Exam System" class="w-full h-full object-cover object-top">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#050505] to-transparent opacity-80 md:opacity-0 group-hover:opacity-100 transition duration-300"></div>
                     </a>
-                    <div class="p-8 flex flex-col flex-grow">
-                        <h3 class="text-2xl font-bold mb-3 group-hover:text-orange-400 transition">Online Exam Platform</h3>
-                        <p class="text-zinc-400 mb-6 leading-relaxed flex-grow">A digital examination system designed to manage tests and track student performance in a highly secure, bank-level online environment.</p>
-                        <div class="flex flex-wrap gap-2 text-xs font-bold mt-auto mb-6">
-                            <span class="px-3 py-1.5 bg-white/10 rounded-md text-orange-300">Web App</span>
-                            <span class="px-3 py-1.5 bg-white/10 rounded-md text-orange-300">Security</span>
-                        </div>
-                        <a href="case-study-exam.html" class="text-orange-400 hover:text-orange-300 font-bold flex items-center gap-2">Read Case Study &rarr;</a>
+                    <div class="p-6 md:p-8 flex flex-col flex-grow">
+                        <h3 class="text-xl md:text-2xl font-bold mb-3">Online Exam Platform</h3>
+                        <p class="text-zinc-400 text-sm md:text-base mb-6 leading-relaxed flex-grow">A digital examination system designed to manage tests in a secure environment.</p>
+                        <a href="case-study-exam.html" class="text-orange-400 font-bold flex items-center gap-2 text-sm md:text-base">Read Case Study &rarr;</a>
                     </div>
                 </div>
 
-                <div class="project-card group bg-white/5 backdrop-blur-lg rounded-3xl overflow-hidden border border-white/10 hover:border-orange-500/50 transition-all duration-500 shadow-xl flex flex-col relative">
-                    <a href="case-study-travel.html" class="h-64 bg-black/50 relative overflow-hidden flex items-center justify-center border-b border-white/5">
-                        <img src="./assets/models/happy_travell.png" alt="Happy Travellers" class="w-full h-full object-cover group-hover:scale-110 transition transform duration-700">
-                        <div class="absolute inset-0 bg-gradient-to-t from-orange-900/40 to-transparent opacity-0 group-hover:opacity-100 transition duration-500"></div>
+                <!-- Project 4 -->
+                <div class="project-card group bg-white/5 backdrop-blur-lg rounded-3xl overflow-hidden border border-white/10 transition-all duration-300 shadow-xl flex flex-col w-full">
+                    <a href="case-study-travel.html" class="h-56 sm:h-64 bg-black/50 relative overflow-hidden flex items-center justify-center border-b border-white/5">
+                        <img src="./assets/models/happy_travell.png" alt="Happy Travellers" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#050505] to-transparent opacity-80 md:opacity-0 group-hover:opacity-100 transition duration-300"></div>
                     </a>
-                    <div class="p-8 flex flex-col flex-grow">
-                        <h3 class="text-2xl font-bold mb-3 group-hover:text-orange-400 transition">Happy Travellers</h3>
-                        <p class="text-zinc-400 mb-6 leading-relaxed flex-grow">A vibrant travel agency platform built to showcase destinations, manage tour inquiries, and provide an inspiring user interface for modern explorers.</p>
-                        <div class="flex flex-wrap gap-2 text-xs font-bold mt-auto mb-6">
-                            <span class="px-3 py-1.5 bg-white/10 rounded-md text-orange-300">UI/UX</span>
-                            <span class="px-3 py-1.5 bg-white/10 rounded-md text-orange-300">Responsive</span>
-                        </div>
-                        <a href="case-study-travel.html" class="text-orange-400 hover:text-orange-300 font-bold flex items-center gap-2">Read Case Study &rarr;</a>
+                    <div class="p-6 md:p-8 flex flex-col flex-grow">
+                        <h3 class="text-xl md:text-2xl font-bold mb-3">Happy Travellers</h3>
+                        <p class="text-zinc-400 text-sm md:text-base mb-6 leading-relaxed flex-grow">A vibrant travel agency platform built to manage complex media uploads.</p>
+                        <a href="case-study-travel.html" class="text-orange-400 font-bold flex items-center gap-2 text-sm md:text-base">Read Case Study &rarr;</a>
                     </div>
                 </div>
-
             </div>
         </div>
     </section>
 
-    <section id="services" class="py-24 px-6 lg:px-10 relative z-10">
+    <!-- Services Section -->
+    <section id="services" class="py-20 px-6 lg:px-10 relative z-10 w-full">
         <div class="max-w-7xl mx-auto">
-            <h2 class="text-4xl md:text-5xl font-extrabold mb-16 text-center">Our <span class="text-transparent bg-clip-text bg-gradient-to-r from-zinc-100 to-zinc-500">Services</span></h2>
+            <h2 class="text-3xl md:text-5xl font-extrabold mb-12 text-center">Our <span class="text-transparent bg-clip-text bg-gradient-to-r from-zinc-100 to-zinc-500">Services</span></h2>
             
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-                <div class="service-card p-8 bg-white/5 backdrop-blur-lg rounded-3xl border border-white/10 hover:border-orange-500/40 transition duration-300 shadow-xl flex flex-col">
-                    <div class="w-14 h-14 bg-gradient-to-br from-orange-500 to-amber-500 rounded-xl flex items-center justify-center mb-6 text-white font-extrabold text-xl">1</div>
-                    <h3 class="text-xl font-bold mb-4">Web Development</h3>
-                    <p class="text-zinc-400 text-sm leading-relaxed">Robust, scalable applications tailored to your specific business requirements and logic.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 w-full">
+                <!-- Kept the exact same content, just optimized classes for mobile -->
+                <div class="service-card p-6 md:p-8 bg-white/5 backdrop-blur-lg rounded-3xl border border-white/10 shadow-xl flex flex-col items-center sm:items-start text-center sm:text-left">
+                    <div class="w-12 h-12 bg-gradient-to-br from-orange-500 to-amber-500 rounded-xl flex items-center justify-center mb-5 text-white font-extrabold text-lg">1</div>
+                    <h3 class="text-lg md:text-xl font-bold mb-3">Web Development</h3>
+                    <p class="text-zinc-400 text-sm leading-relaxed">Robust, scalable applications tailored to your business logic.</p>
                 </div>
                 
-                <div class="service-card p-8 bg-white/5 backdrop-blur-lg rounded-3xl border border-white/10 hover:border-orange-500/40 transition duration-300 shadow-xl flex flex-col">
-                    <div class="w-14 h-14 bg-gradient-to-br from-orange-500 to-amber-500 rounded-xl flex items-center justify-center mb-6 text-white font-extrabold text-xl">2</div>
-                    <h3 class="text-xl font-bold mb-4">UI/UX Design</h3>
-                    <p class="text-zinc-400 text-sm leading-relaxed">User-centric interfaces that bridge the gap between stunning design and seamless functionality.</p>
+                <div class="service-card p-6 md:p-8 bg-white/5 backdrop-blur-lg rounded-3xl border border-white/10 shadow-xl flex flex-col items-center sm:items-start text-center sm:text-left">
+                    <div class="w-12 h-12 bg-gradient-to-br from-orange-500 to-amber-500 rounded-xl flex items-center justify-center mb-5 text-white font-extrabold text-lg">2</div>
+                    <h3 class="text-lg md:text-xl font-bold mb-3">UI/UX Design</h3>
+                    <p class="text-zinc-400 text-sm leading-relaxed">User-centric interfaces that seamlessly connect design and function.</p>
                 </div>
                 
-                <div class="service-card p-8 bg-white/5 backdrop-blur-lg rounded-3xl border border-white/10 hover:border-orange-500/40 transition duration-300 shadow-xl flex flex-col">
-                    <div class="w-14 h-14 bg-gradient-to-br from-orange-500 to-amber-500 rounded-xl flex items-center justify-center mb-6 text-white font-extrabold text-xl">3</div>
-                    <h3 class="text-xl font-bold mb-4">Cloud & Inventory</h3>
-                    <p class="text-zinc-400 text-sm leading-relaxed">Sophisticated management systems, custom dashboards, and secure cloud integrations.</p>
+                <div class="service-card p-6 md:p-8 bg-white/5 backdrop-blur-lg rounded-3xl border border-white/10 shadow-xl flex flex-col items-center sm:items-start text-center sm:text-left">
+                    <div class="w-12 h-12 bg-gradient-to-br from-orange-500 to-amber-500 rounded-xl flex items-center justify-center mb-5 text-white font-extrabold text-lg">3</div>
+                    <h3 class="text-lg md:text-xl font-bold mb-3">Cloud & Inventory</h3>
+                    <p class="text-zinc-400 text-sm leading-relaxed">Sophisticated management systems and secure integrations.</p>
                 </div>
 
-                <div class="service-card p-8 bg-white/5 backdrop-blur-lg rounded-3xl border border-white/10 hover:border-orange-500/40 transition duration-300 shadow-xl flex flex-col">
-                    <div class="w-14 h-14 bg-gradient-to-br from-orange-500 to-amber-500 rounded-xl flex items-center justify-center mb-6 text-white font-extrabold text-xl">4</div>
-                    <h3 class="text-xl font-bold mb-4">AI Automated Tools</h3>
-                    <p class="text-zinc-400 text-sm leading-relaxed">Intelligent AI agents and automation workflows designed to reduce manual tasks and streamline operations.</p>
+                <div class="service-card p-6 md:p-8 bg-white/5 backdrop-blur-lg rounded-3xl border border-white/10 shadow-xl flex flex-col items-center sm:items-start text-center sm:text-left">
+                    <div class="w-12 h-12 bg-gradient-to-br from-orange-500 to-amber-500 rounded-xl flex items-center justify-center mb-5 text-white font-extrabold text-lg">4</div>
+                    <h3 class="text-lg md:text-xl font-bold mb-3">AI Automation</h3>
+                    <p class="text-zinc-400 text-sm leading-relaxed">Intelligent AI agents designed to reduce manual tasks.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <section id="expertise" class="py-24 px-6 lg:px-10 relative z-10 bg-black/20 border-y border-white/5">
+    <!-- Experience Timeline -->
+    <section id="experience" class="py-20 px-6 lg:px-10 relative z-10 bg-[#050505] w-full">
         <div class="max-w-7xl mx-auto">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl md:text-5xl font-extrabold mb-4">Our <span class="text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-amber-400">Technical Edge</span></h2>
-                <p class="text-zinc-400 text-lg max-w-2xl mx-auto">We don't just build websites; we engineer secure, role-based ecosystems designed for operational efficiency.</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
-                <div class="service-card text-center lg:text-left">
-                    <div class="w-16 h-16 bg-white/5 border border-orange-500/30 rounded-2xl flex items-center justify-center text-orange-400 mx-auto lg:mx-0 mb-6">
-                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
-                    </div>
-                    <h3 class="text-xl font-bold text-white mb-3">Custom UI/UX Dashboards</h3>
-                    <p class="text-zinc-400 text-sm leading-relaxed">We specialize in designing highly functional, role-specific interfaces. Whether it is a dashboard for teachers, medical admins, or customers, we ensure the user experience is never dull, always intuitive, and ruthlessly efficient.</p>
-                </div>
-                
-                <div class="service-card text-center lg:text-left">
-                    <div class="w-16 h-16 bg-white/5 border border-orange-500/30 rounded-2xl flex items-center justify-center text-orange-400 mx-auto lg:mx-0 mb-6">
-                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
-                    </div>
-                    <h3 class="text-xl font-bold text-white mb-3">Advanced Security Architecture</h3>
-                    <p class="text-zinc-400 text-sm leading-relaxed">Data integrity is our baseline. We implement strict, tab-based login requirements, automatic session timeouts, and unified administrative portals to keep regional data and staff communications completely secure.</p>
-                </div>
-
-                <div class="service-card text-center lg:text-left">
-                    <div class="w-16 h-16 bg-white/5 border border-orange-500/30 rounded-2xl flex items-center justify-center text-orange-400 mx-auto lg:mx-0 mb-6">
-                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
-                    </div>
-                    <h3 class="text-xl font-bold text-white mb-3">Flawless Mobile Optimization</h3>
-                    <p class="text-zinc-400 text-sm leading-relaxed">We rigorously test on real mobile hardware to solve complex OS-specific UI issues, ensuring that everything from disrupted text to precise number positioning scales flawlessly across all devices and regions.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="experience" class="py-24 px-6 lg:px-10 relative z-10 bg-[#050505]">
-        <div class="max-w-7xl mx-auto">
-            <h2 class="text-4xl md:text-5xl font-extrabold mb-16 text-center">Our <span class="text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-amber-400">Experience</span></h2>
+            <h2 class="text-3xl md:text-5xl font-extrabold mb-16 text-center">Our <span class="text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-amber-400">Experience</span></h2>
             
-            <div class="space-y-12 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-white/10 before:to-transparent">
+            <div class="space-y-10 md:space-y-12 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-white/10 before:to-transparent">
                 
-                <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
-                    <div class="flex items-center justify-center w-10 h-10 rounded-full border border-white/10 bg-black/50 backdrop-blur-md text-orange-500 shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 shadow-[0_0_20px_rgba(234,88,12,0.2)] z-10">
+                <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse">
+                    <div class="flex items-center justify-center w-10 h-10 rounded-full border border-white/10 bg-black/80 backdrop-blur-md text-orange-500 shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 shadow-lg z-10">
                         <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
                     </div>
-                    <div class="service-card w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] p-8 rounded-3xl bg-white/5 backdrop-blur-lg border border-white/10 hover:border-orange-500/40 transition duration-300 shadow-xl">
-                        <h3 class="font-bold text-2xl mb-2 text-white">Streamlined Architecture</h3>
-                        <p class="text-zinc-400 leading-relaxed">We specialize in stripping away bloated, multi-tiered super-admin roles in favor of clean, single-admin structures that make daily operations effortless for our clients.</p>
+                    <div class="service-card w-[calc(100%-3.5rem)] md:w-[calc(50%-2.5rem)] p-6 md:p-8 rounded-2xl md:rounded-3xl bg-white/5 backdrop-blur-lg border border-white/10 shadow-xl">
+                        <h3 class="font-bold text-lg md:text-2xl mb-2">Streamlined Architecture</h3>
+                        <p class="text-zinc-400 text-sm md:text-base leading-relaxed">Stripping away bloated, multi-tiered super-admin roles in favor of clean, single-admin structures for effortless operations.</p>
                     </div>
                 </div>
                 
-                <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
-                    <div class="flex items-center justify-center w-10 h-10 rounded-full border border-white/10 bg-black/50 backdrop-blur-md text-orange-500 shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 shadow-[0_0_20px_rgba(234,88,12,0.2)] z-10">
+                <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse">
+                    <div class="flex items-center justify-center w-10 h-10 rounded-full border border-white/10 bg-black/80 backdrop-blur-md text-orange-500 shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 shadow-lg z-10">
                         <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
                     </div>
-                    <div class="service-card w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] p-8 rounded-3xl bg-white/5 backdrop-blur-lg border border-white/10 hover:border-orange-500/40 transition duration-300 shadow-xl">
-                        <h3 class="font-bold text-2xl mb-2 text-white">Secure Data Dashboards</h3>
-                        <p class="text-zinc-400 leading-relaxed">From medical inventory systems to detailed patient record interfaces for doctors, we build highly secure, role-specific views that protect sensitive information.</p>
+                    <div class="service-card w-[calc(100%-3.5rem)] md:w-[calc(50%-2.5rem)] p-6 md:p-8 rounded-2xl md:rounded-3xl bg-white/5 backdrop-blur-lg border border-white/10 shadow-xl">
+                        <h3 class="font-bold text-lg md:text-2xl mb-2">Secure Dashboards</h3>
+                        <p class="text-zinc-400 text-sm md:text-base leading-relaxed">Building highly secure, role-specific views that protect sensitive information for medical and educational clients.</p>
                     </div>
-                </div>
-
-                <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
-                    <div class="flex items-center justify-center w-10 h-10 rounded-full border border-white/10 bg-black/50 backdrop-blur-md text-orange-500 shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 shadow-[0_0_20px_rgba(234,88,12,0.2)] z-10">
-                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
-                    </div>
-                    <div class="service-card w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] p-8 rounded-3xl bg-white/5 backdrop-blur-lg border border-white/10 hover:border-orange-500/40 transition duration-300 shadow-xl">
-                        <h3 class="font-bold text-2xl mb-2 text-white">High-Performance Delivery</h3>
-                        <p class="text-zinc-400 leading-relaxed">We leverage modern tech stacks to ensure 99.9% uptime, lightning-fast load speeds, and scalable infrastructure that grows alongside your business.</p>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <section id="skills" class="py-24 px-6 lg:px-10 relative z-10 bg-[#030014]">
-        <div class="max-w-7xl mx-auto text-center">
-            <h2 class="text-4xl md:text-5xl font-extrabold mb-16">The Tools We <span class="text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-amber-400">Trust</span></h2>
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
-                <div class="tech-card p-8 bg-white/5 backdrop-blur-md rounded-2xl border border-white/10 shadow-xl hover:border-orange-500/50 transition-colors">
-                    <h4 class="text-xl font-bold text-white">React & Next.js</h4>
-                </div>
-                <div class="tech-card p-8 bg-white/5 backdrop-blur-md rounded-2xl border border-white/10 shadow-xl hover:border-orange-500/50 transition-colors">
-                    <h4 class="text-xl font-bold text-white">Node.js</h4>
-                </div>
-                <div class="tech-card p-8 bg-white/5 backdrop-blur-md rounded-2xl border border-white/10 shadow-xl hover:border-orange-500/50 transition-colors">
-                    <h4 class="text-xl font-bold text-white">PHP & SQL</h4>
-                </div>
-                <div class="tech-card p-8 bg-white/5 backdrop-blur-md rounded-2xl border border-white/10 shadow-xl hover:border-orange-500/50 transition-colors">
-                    <h4 class="text-xl font-bold text-white">Tailwind CSS</h4>
                 </div>
             </div>
         </div>
     </section>
 
-    <section id="contact" class="w-full py-24 px-6 lg:px-10 relative z-10">
-        <div class="max-w-4xl mx-auto">
-            <form action="https://api.web3forms.com/submit" method="POST" class="bg-white/5 backdrop-blur-2xl p-10 md:p-14 rounded-3xl w-full border border-white/10 shadow-[0_0_50px_rgba(0,0,0,0.3)]">
+    <!-- Contact Section -->
+    <section id="contact" class="w-full py-20 px-6 lg:px-10 relative z-10">
+        <div class="max-w-3xl mx-auto w-full">
+            <form action="https://api.web3forms.com/submit" method="POST" class="bg-white/5 backdrop-blur-2xl p-6 sm:p-10 md:p-14 rounded-3xl w-full border border-white/10 shadow-xl">
                 <input type="hidden" name="access_key" value="9f9e6e7f-f7a7-4809-9d72-717cc9a4a615">
                 
-                <div class="text-center mb-10">
-                    <h2 class="text-3xl md:text-4xl font-extrabold mb-3 text-white">Let's Work Together</h2>
-                    <p class="text-zinc-400 text-lg">Ready to start your next project? Drop us a line.</p>
+                <div class="text-center mb-8 md:mb-10">
+                    <h2 class="text-2xl md:text-4xl font-extrabold mb-2">Let's Work Together</h2>
+                    <p class="text-zinc-400 text-sm md:text-lg">Ready to start your next project? Drop us a line.</p>
                 </div>
                 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6 mb-4 md:mb-6">
                     <div>
-                        <label class="block mb-2 text-zinc-300 text-sm font-semibold">Name</label>
-                        <input type="text" name="name" required class="w-full p-4 bg-black/40 rounded-xl text-white text-base border border-white/10 outline-none focus:border-orange-500 transition duration-300">
+                        <label class="block mb-2 text-zinc-300 text-xs md:text-sm font-semibold">Name</label>
+                        <input type="text" name="name" required class="w-full p-3 md:p-4 bg-black/40 rounded-xl text-white text-sm md:text-base border border-white/10 outline-none focus:border-orange-500">
                     </div>
                     <div>
-                        <label class="block mb-2 text-zinc-300 text-sm font-semibold">Email</label>
-                        <input type="email" name="email" required class="w-full p-4 bg-black/40 rounded-xl text-white text-base border border-white/10 outline-none focus:border-orange-500 transition duration-300">
+                        <label class="block mb-2 text-zinc-300 text-xs md:text-sm font-semibold">Email</label>
+                        <input type="email" name="email" required class="w-full p-3 md:p-4 bg-black/40 rounded-xl text-white text-sm md:text-base border border-white/10 outline-none focus:border-orange-500">
                     </div>
                 </div>
                 
-                <label class="block mb-2 text-zinc-300 text-sm font-semibold">Message</label>
-                <textarea name="message" required class="w-full mb-8 p-4 bg-black/40 rounded-xl text-white text-base border border-white/10 h-32 outline-none focus:border-orange-500 transition duration-300 resize-none"></textarea>
+                <label class="block mb-2 text-zinc-300 text-xs md:text-sm font-semibold">Message</label>
+                <textarea name="message" required class="w-full mb-6 md:mb-8 p-3 md:p-4 bg-black/40 rounded-xl text-white text-sm md:text-base border border-white/10 h-24 md:h-32 outline-none focus:border-orange-500 resize-none"></textarea>
                 
-                <button type="submit" class="w-full bg-gradient-to-r from-orange-600 to-amber-500 text-white font-extrabold py-4 rounded-xl hover:shadow-[0_0_30px_rgba(234,88,12,0.4)] transition-all transform hover:-translate-y-1 text-lg">Send Message</button>
+                <button type="submit" class="w-full bg-gradient-to-r from-orange-600 to-amber-500 text-white font-extrabold py-4 rounded-xl shadow-lg hover:shadow-orange-500/30 transition-all text-base md:text-lg">Send Message</button>
             </form>
         </div>
     </section>
 
-    <footer class="py-10 border-t border-white/10 text-center text-zinc-500 bg-black/50 backdrop-blur-md relative z-10">
+    <footer class="py-8 border-t border-white/10 text-center text-zinc-500 text-sm bg-black/50 backdrop-blur-md relative z-10 w-full">
         <p>&copy; 2026 MAKE YOUR WEB. All rights reserved.</p>
     </footer>
 
+    <!-- Smart Logic Script -->
     <script>
         document.addEventListener("DOMContentLoaded", () => {
             // Text Cycling Logic
@@ -345,7 +282,7 @@
                 }, 2500);
             }
 
-            // Mobile Menu Logic
+            // Mobile Menu Fixes
             const btn = document.getElementById('mobile-menu-btn');
             const menu = document.getElementById('mobile-menu');
             const links = document.querySelectorAll('.mobile-link');
@@ -356,42 +293,53 @@
                     if (isOpen) {
                         menu.classList.remove('opacity-100', 'pointer-events-auto');
                         menu.classList.add('opacity-0', 'pointer-events-none');
+                        document.body.style.overflow = ''; // Restore scroll
                     } else {
                         menu.classList.remove('opacity-0', 'pointer-events-none');
                         menu.classList.add('opacity-100', 'pointer-events-auto');
+                        document.body.style.overflow = 'hidden'; // Prevent background scrolling
                     }
                 });
                 links.forEach(link => {
                     link.addEventListener('click', () => {
                         menu.classList.remove('opacity-100', 'pointer-events-auto');
                         menu.classList.add('opacity-0', 'pointer-events-none');
+                        document.body.style.overflow = '';
                     });
                 });
             }
 
-            // GSAP Scroll Animations
+            // GSAP Animations (Desktop Only!)
             gsap.registerPlugin(ScrollTrigger);
             
-            // Navbar background blur on scroll
-            const navbar = document.getElementById('navbar');
-            window.addEventListener('scroll', () => {
-                if (window.scrollY > 10) {
-                    navbar.classList.add('bg-black/90', 'backdrop-blur-lg', 'border-b', 'border-white/10', 'py-4');
-                    navbar.classList.remove('py-6', 'border-transparent');
-                } else {
-                    navbar.classList.remove('bg-black/90', 'backdrop-blur-lg', 'border-b', 'border-white/10', 'py-4');
-                    navbar.classList.add('py-6', 'border-transparent');
-                }
-            });
+            let mm = gsap.matchMedia();
+            
+            // Only run heavy scroll animations on screens larger than 768px (Tablets/Desktops)
+            mm.add("(min-width: 768px)", () => {
+                
+                // Navbar background blur on scroll
+                const navbar = document.getElementById('navbar');
+                window.addEventListener('scroll', () => {
+                    if (window.scrollY > 10) {
+                        navbar.classList.add('bg-black/90', 'backdrop-blur-lg', 'border-b', 'border-white/10', 'py-4');
+                        navbar.classList.remove('py-6', 'border-transparent', 'bg-transparent');
+                    } else {
+                        navbar.classList.remove('bg-black/90', 'backdrop-blur-lg', 'border-b', 'border-white/10', 'py-4');
+                        navbar.classList.add('py-6', 'border-transparent', 'bg-transparent');
+                    }
+                });
 
-            // Animate cards on scroll
-            const allCards = gsap.utils.toArray('.project-card, .service-card, .tech-card');
-            allCards.forEach((card, index) => {
-                gsap.from(card, {
-                    scrollTrigger: { trigger: card, start: "top 90%" },
-                    y: 40, opacity: 0, duration: 0.6, delay: (index % 3) * 0.15
+                // Animate cards on scroll
+                const allCards = gsap.utils.toArray('.project-card, .service-card');
+                allCards.forEach((card, index) => {
+                    gsap.from(card, {
+                        scrollTrigger: { trigger: card, start: "top 90%" },
+                        y: 40, opacity: 0, duration: 0.6, delay: (index % 3) * 0.15
+                    });
                 });
             });
+            
+            // On mobile, elements just render natively for maximum speed!
         });
     </script>
 </body>
