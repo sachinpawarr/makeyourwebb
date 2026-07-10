@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Case Study: Pharmacy Tracker | MAKE YOUR WEB</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <style>
+        /* Ambient floating animations */
+        @keyframes float {
+            0% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-20px) scale(1.02); }
+            100% { transform: translateY(0px) scale(1); }
+        }
+        .animate-float { animation: float 8s ease-in-out infinite; }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #030014; }
+        ::-webkit-scrollbar-thumb { background: #ea580c; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #c2410c; }
+    </style>
+</head>
+<body class="bg-[#050505] text-white selection:bg-orange-600 selection:text-white relative overflow-x-hidden">
+
+    <!-- Ambient Background Glows -->
+    <div class="absolute top-[-10%] left-[-10%] w-[40rem] h-[40rem] bg-green-600/10 rounded-full blur-[120px] pointer-events-none animate-float z-0"></div>
+    <div class="absolute bottom-[-10%] right-[-10%] w-[45rem] h-[45rem] bg-orange-700/10 rounded-full blur-[150px] pointer-events-none animate-float z-0"></div>
+
+    <!-- Navigation -->
+    <header class="fixed top-0 w-full z-50 transition-all duration-300 py-6 px-6 lg:px-10 bg-black/80 backdrop-blur-lg border-b border-white/5">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-3 text-zinc-400 hover:text-white transition-colors font-medium">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                Back to Portfolio
+            </a>
+            <div class="text-xl font-bold text-white tracking-wide z-50 relative hidden md:block">
+                MAKE YOUR WEB
+            </div>
+        </div>
+    </header>
+
+    <!-- Case Study Hero -->
+    <section class="pt-32 pb-16 px-6 lg:px-10 relative z-10">
+        <div class="max-w-5xl mx-auto text-center reveal-element">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-orange-400 text-sm font-medium mb-6 backdrop-blur-md">
+                Cloud Inventory & Logic
+            </div>
+            <h1 class="text-4xl md:text-6xl font-extrabold mb-6 leading-tight text-white">
+                Pharmacy Management System
+            </h1>
+            <p class="text-zinc-400 text-lg md:text-xl max-w-2xl mx-auto leading-relaxed mb-10">
+                A highly responsive medicine tracking dashboard featuring real-time inventory updates and strictly enforced, role-based routing.
+            </p>
+            
+            <!-- Hero Image -->
+            <div class="w-full h-[300px] md:h-[500px] rounded-3xl overflow-hidden border border-white/10 shadow-[0_0_50px_rgba(0,0,0,0.5)] relative">
+                <img src="./assets/models/med_tracker.png" alt="Pharmacy Tracker Dashboard" class="w-full h-full object-cover object-top">
+                <div class="absolute inset-0 bg-gradient-to-t from-[#050505] via-transparent to-transparent"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- The Details Grid -->
+    <section class="py-16 px-6 lg:px-10 relative z-10">
+        <div class="max-w-5xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 border-b border-white/10 pb-16 reveal-element">
+                
+                <!-- The Challenge -->
+                <div class="md:col-span-2">
+                    <h2 class="text-2xl md:text-3xl font-bold mb-4 text-white">The Challenge</h2>
+                    <p class="text-zinc-400 leading-relaxed mb-6">
+                        Tracking pharmaceutical inventory manually often leads to stock discrepancies and severe inefficiencies. The client needed a robust, real-time tracking application that could handle high volumes of data updates without compromising on user experience or exposing sensitive administrative controls to regular users.
+                    </p>
+                    
+                    <h2 class="text-2xl md:text-3xl font-bold mb-4 text-white mt-12">Our Solution</h2>
+                    <p class="text-zinc-400 leading-relaxed mb-4">
+                        We developed a unified administrative portal wrapped in a responsive, modern UI. The core of this system is heavily reliant on distinct user personas. We engineered specific dashboards for patients to securely view their data, completely separated from the high-level tools built for the pharmacists.
+                    </p>
+                    <p class="text-zinc-400 leading-relaxed">
+                        By strictly enforcing role-based routing at the architecture level, we ensured that data stays exceptionally secure, while pharmacists get lightning-fast, real-time insights into inventory levels.
+                    </p>
+                </div>
+
+                <!-- Project Meta -->
+                <div class="bg-white/5 backdrop-blur-lg border border-white/10 rounded-3xl p-8 h-fit">
+                    <h3 class="font-bold text-lg text-white mb-4 border-b border-white/10 pb-4">Project Details</h3>
+                    
+                    <div class="mb-6">
+                        <span class="block text-xs text-zinc-500 font-bold uppercase tracking-wider mb-1">Role</span>
+                        <span class="text-zinc-300">Backend Logic, Frontend UI</span>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <span class="block text-xs text-zinc-500 font-bold uppercase tracking-wider mb-1">Timeline</span>
+                        <span class="text-zinc-300">4 Weeks</span>
+                    </div>
+
+                    <div>
+                        <span class="block text-xs text-zinc-500 font-bold uppercase tracking-wider mb-2">Tech Stack</span>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-black/50 border border-white/10 rounded-md text-orange-300 text-xs font-bold">JavaScript</span>
+                            <span class="px-3 py-1 bg-black/50 border border-white/10 rounded-md text-orange-300 text-xs font-bold">PHP</span>
+                            <span class="px-3 py-1 bg-black/50 border border-white/10 rounded-md text-orange-300 text-xs font-bold">MySQL</span>
+                            <span class="px-3 py-1 bg-black/50 border border-white/10 rounded-md text-orange-300 text-xs font-bold">Tailwind</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="py-16 px-6 lg:px-10 relative z-10 mb-24">
+        <div class="max-w-3xl mx-auto text-center reveal-element">
+            <h2 class="text-3xl font-bold text-white mb-6">Want to see it in action?</h2>
+            <a href="https://medtracker.free.nf/" target="_blank" class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-gradient-to-r from-orange-600 to-amber-500 text-white font-extrabold rounded-xl hover:shadow-[0_0_30px_rgba(234,88,12,0.4)] transition-all transform hover:-translate-y-1 text-lg">
+                View Live Project
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+            </a>
+        </div>
+    </section>
+
+    <footer class="py-10 border-t border-white/10 text-center text-zinc-500 bg-black/50 backdrop-blur-md relative z-10">
+        <p>&copy; 2026 MAKE YOUR WEB. All rights reserved.</p>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            gsap.registerPlugin(ScrollTrigger);
+            
+            // Simple fade up for all major elements
+            const elements = gsap.utils.toArray('.reveal-element');
+            elements.forEach((el, index) => {
+                gsap.from(el, {
+                    scrollTrigger: { trigger: el, start: "top 85%" },
+                    y: 40, opacity: 0, duration: 0.8, delay: index * 0.1
+                });
+            });
+        });
+    </script>
+</body>
+</html>
